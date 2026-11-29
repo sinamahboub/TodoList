@@ -1,5 +1,6 @@
 import csv
 import os
+import sys
 
 def check_file_exist(file):
     if not os.path.exists(file) :
@@ -19,4 +20,20 @@ def read_csv_file(file):
     else:
         print(f"the {file} not exist ❌")
 
-read_csv_file("TodoList.csv")
+def add_task(file, task):
+    """Append a new task to the CSV todo list.
+
+    Creates the file first (with the same header row as check_file_exist)
+    when it does not exist yet, so the list is never lost.
+    """
+    check_file_exist(file)
+    with open(file, "a", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow([task])
+    print(f"added: {task}")
+
+if __name__ == "__main__":
+    if len(sys.argv) > 2 and sys.argv[1] == "add":
+        add_task("TodoList.csv", " ".join(sys.argv[2:]))
+    else:
+        read_csv_file("TodoList.csv")
