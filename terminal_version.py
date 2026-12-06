@@ -33,17 +33,6 @@ def read_tasks(file):
         return [row for row in reader if row and not _is_header_row(file, row)]
 
 
-def read_csv_file(file):
-    if check_file_exist(file) == True:
-        with open(file, "r", encoding="utf-8") as f :
-            reader = csv.reader(f)
-            for row in reader:
-                if row :
-                    print(row)
-    else:
-        print(f"the {file} not exist ❌")
-
-
 def list_tasks(file):
     """Print the tasks as a numbered list, without the header row."""
     tasks = read_tasks(file)
