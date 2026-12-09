@@ -1,9 +1,7 @@
 # TodoList
 Creating a TodoList with Python for Practice
 
-
 ## Usage
-
 
 ```bash
 pip install -r requirements.txt
